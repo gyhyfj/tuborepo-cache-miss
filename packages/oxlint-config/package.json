@@ -1,0 +1,13 @@
+{
+  "name": "@z/oxlint-config",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./base.ts"
+  },
+  "scripts": {
+    "lint": "oxlint",
+    "format": "prettier --write ."
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "name": "tuborepo-cache-miss",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "turbo run build",
+    "dev": "turbo run dev",
+    "lint": "turbo run lint",
+    "format": "oxfmt",
+    "type-check": "turbo run type-check",
+    "postinstall": "simple-git-hooks",
+    "clean": "pnpm dlx rimraf --glob **/.turbo **/node_modules"
+  },
+  "devDependencies": {
+    "@z/oxlint-config": "workspace:*",
+    "lint-staged": "^16.4.0",
+    "oxfmt": "^0.46.0",
+    "oxlint": "^1.61.0",
+    "simple-git-hooks": "^2.13.1",
+    "turbo": "^2.9.6",
+    "typescript": "catalog:"
+  },
+  "simple-git-hooks": {
+    "pre-commit": "pnpm exec lint-staged && pnpm type-check",
+    "commit-msg": "node scripts/verify-commit.js"
+  },
+  "lint-staged": {
+    "*.{js,ts,cjs,mjs,jsx,tsx,vue}": [
+      "oxfmt",
+      "oxlint"
+    ],
+    "*.{css,json,md}": [
+      "oxfmt"
+    ]
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "packageManager": "pnpm@10.33.0"
+}

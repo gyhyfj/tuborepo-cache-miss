@@ -1,0 +1,25 @@
+{
+  "name": "@z/nuxt",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "nuxt build",
+    "dev": "nuxt dev",
+    "generate": "nuxt generate",
+    "preview": "nuxt preview",
+    "postinstall": "nuxt prepare",
+    "lint": "oxlint",
+    "format": "oxfmt",
+    "type-check": "nuxt prepare && vue-tsc --noEmit",
+    "cleanup": "nuxt cleanup",
+    "analyze": "nuxt analyze"
+  },
+  "dependencies": {
+    "@tailwindcss/vite": "^4.2.4",
+    "nuxt": "^4.4.2",
+    "tailwindcss": "^4.2.4",
+    "vue": "^3.5.32",
+    "vue-router": "^5.0.4",
+    "vue-tsc": "^3.2.7"
+  }
+}
